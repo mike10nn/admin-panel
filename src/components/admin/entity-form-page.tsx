@@ -110,6 +110,13 @@ export function EntityFormPage({ adminRole, entity, mode, recordId }: EntityForm
 
     try {
       const payload = buildPayload(fieldEntries, values)
+
+      // Automatic derivation for listings matching the mobile app behavior
+      if (entity.key === 'listings' && Array.isArray(payload.photos)) {
+        payload.photo = payload.photos[0] ?? null
+        payload.photoURLs = payload.photos
+      }
+
       const endpoint =
         mode === 'create'
           ? '/api/admin/' + entity.route
